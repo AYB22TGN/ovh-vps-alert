@@ -1,7 +1,7 @@
 name: OVH VPS stock
 
 on:
-  # Surveillance arrêtée le 21 oct. 2026 (VPS commandé). Pour la relancer, remettre :
+  # Surveillance automatique : décommenter les deux lignes ci-dessous.
   # schedule:
   #   - cron: "*/5 * * * *"
   workflow_dispatch:

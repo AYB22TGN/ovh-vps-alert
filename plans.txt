@@ -1,3 +1,6 @@
-# Un planCode par ligne. Les lignes vides et les commentaires (#) sont ignorés.
-vps-2027-model2
+# Un planCode par ligne (décommenter ceux à surveiller).
+# Les lignes vides et les commentaires (#) sont ignorés.
+# Le planCode se lit dans l'URL du configurateur OVHcloud : ...?planCode=vps-2027-model1
+# vps-2027-model1
+# vps-2027-model2
 # vps-2027-model3
