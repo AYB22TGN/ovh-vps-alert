@@ -32,7 +32,11 @@ if [[ "${TEST_TELEGRAM:-0}" == "1" ]]; then
   echo "Message de test envoyé"
 fi
 
-plans=$(grep -vE '^\s*(#|$)' "$PLANS_FILE" | tr -d '[:blank:]\r')
+plans=$({ grep -vE '^\s*(#|$)' "$PLANS_FILE" || true; } | tr -d '[:blank:]\r')
+if [[ -z "$plans" ]]; then
+  echo "::error::Aucun plan à surveiller : décommente au moins une ligne de ${PLANS_FILE}"
+  exit 1
+fi
 state=$(cat "$STATE_FILE")
 
 for plan in $plans; do
