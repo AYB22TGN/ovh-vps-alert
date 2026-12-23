@@ -1,13 +1,13 @@
 name: OVH VPS stock
 
 on:
-  # Surveillance automatique : décommenter les deux lignes ci-dessous.
+  # Automatic monitoring: uncomment the two lines below.
   # schedule:
   #   - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_telegram:
-        description: "Envoyer un message Telegram de test"
+        description: "Send a Telegram test message"
         type: boolean
         default: false
 
@@ -25,21 +25,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Vérifier le stock
+      - name: Check stock
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
           TEST_TELEGRAM: ${{ inputs.test_telegram && '1' || '0' }}
         run: ./check.sh
 
-      - name: Commiter state.json si modifié
+      - name: Commit state.json if changed
         run: |
           if git diff --quiet -- state.json && git ls-files --error-unmatch state.json >/dev/null 2>&1; then
-            echo "Aucun changement"
+            echo "No change"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json
-          git commit -m "state: mise à jour du stock"
+          git commit -m "state: stock update"
           git push
